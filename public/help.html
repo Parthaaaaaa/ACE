@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Help Center - ACE Portal</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+   <link rel="stylesheet" href="style.css">
+    <style>
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+        }
+
+        .hero-section {
+            text-align: center;
+            margin-bottom: 48px;
+        }
+
+        .hero-section h1 {
+            font-size: 48px;
+            font-weight: bold;
+            background: linear-gradient(135deg, #1f2937, #374151);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 16px;
+        }
+
+        .hero-section p {
+            font-size: 20px;
+            color: #6b7280;
+            margin-bottom: 32px;
+        }
+
+        .search-bar {
+            position: relative;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .search-bar input {
+            width: 100%;
+            padding: 16px 24px 16px 56px;
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid #e5e7eb;
+            border-radius: 16px;
+            font-size: 18px;
+            transition: all 0.3s;
+        }
+
+        .search-bar input:focus {
+            outline: none;
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        .search-bar i {
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #9ca3af;
+            font-size: 20px;
+        }
+
+        /* Support Options */
+        .support-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+            margin-bottom: 48px;
+        }
+
+        .support-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border-radius: 16px;
+            padding: 32px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s;
+            text-align: center;
+        }
+
+        .support-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .support-icon {
+            width: 64px;
+            height: 64px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 16px;
+            color: white;
+            font-size: 24px;
+        }
+
+        .support-icon.chat {
+            background: linear-gradient(135deg, #2563eb, #4f46e5);
+        }
+
+        .support-icon.phone {
+            background: linear-gradient(135deg, #059669, #10b981);
+        }
+
+        .support-icon.email {
+            background: linear-gradient(135deg, #7c3aed, #ec4899);
+        }
+
+        .support-card h3 {
+            font-size: 20px;
+            font-weight: bold;
+            color: #1f2937;
+            margin-bottom: 8px;
+        }
+
+        .support-card p {
+            color: #6b7280;
+            margin-bottom: 24px;
+        }
+
+        .btn-support {
+            width: 100%;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            color: white;
+        }
+
+        .btn-support.chat {
+            background: linear-gradient(135deg, #2563eb, #4f46e5);
+        }
+
+        .btn-support.phone {
+            background: linear-gradient(135deg, #059669, #10b981);
+        }
+
+        .btn-support.email {
+            background: linear-gradient(135deg, #7c3aed, #ec4899);
+        }
+
+        .btn-support:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        /* FAQ Section */
+        .faq-section {
+            margin-bottom: 48px;
+        }
+
+        .section-title {
+            font-size: 32px;
+            font-weight: bold;
+            color: #1f2937;
+            margin-bottom: 24px;
+        }
+
+        .faq-category {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border-radius: 16px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            margin-bottom: 24px;
+            overflow: hidden;
+        }
+
+        .category-header {
+            background: linear-gradient(135deg, #f9fafb, #dbeafe);
+            padding: 24px;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .category-header h3 {
+            font-size: 20px;
+            font-weight: bold;
+            color: #1f2937;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .category-header .icon {
+            font-size: 24px;
+        }
+
+        .faq-list {
+            padding: 24px;
+        }
+
+        .faq-item {
+            margin-bottom: 16px;
+        }
+
+        .faq-question {
+            background: #f9fafb;
+            padding: 16px;
+            border-radius: 12px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s;
+        }
+
+        .faq-question:hover {
+            background: #f3f4f6;
+        }
+
+        .faq-question.active {
+            background: #dbeafe;
+            color: #2563eb;
+        }
+
+        .faq-answer {
+            padding: 16px;
+            background: #dbeafe;
+            border-radius: 12px;
+            margin-top: 8px;
+            display: none;
+        }
+
+        .faq-answer.show {
+            display: block;
+        }
+
+        .faq-answer p {
+            color: #374151;
+            line-height: 1.6;
+        }
+
+        /* Resources Section */
+        .resources-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+            margin-bottom: 48px;
+        }
+
+        .resource-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .resource-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .resource-icon {
+            width: 64px;
+            height: 64px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 16px;
+            font-size: 24px;
+        }
+
+        .resource-icon.resume {
+            background: #dbeafe;
+            color: #2563eb;
+        }
+
+        .resource-icon.interview {
+            background: #dcfce7;
+            color: #059669;
+        }
+
+        .resource-icon.networking {
+            background: #f3e8ff;
+            color: #7c3aed;
+        }
+
+        .resource-card h3 {
+            font-size: 20px;
+            font-weight: bold;
+            color: #1f2937;
+            margin-bottom: 8px;
+        }
+
+        .resource-card p {
+            color: #6b7280;
+            margin-bottom: 16px;
+        }
+
+        .learn-more {
+            display: flex;
+            align-items: center;
+            color: #2563eb;
+            font-weight: 600;
+            gap: 8px;
+        }
+
+        /* Contact Section */
+        .contact-section {
+            background: linear-gradient(135deg, #2563eb, #4f46e5);
+            border-radius: 16px;
+            padding: 48px;
+            text-align: center;
+            color: white;
+        }
+
+        .contact-section h2 {
+            font-size: 32px;
+            font-weight: bold;
+            margin-bottom: 16px;
+        }
+
+        .contact-section p {
+            font-size: 20px;
+            color: #bfdbfe;
+            margin-bottom: 32px;
+        }
+
+        .contact-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 24px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .contact-item i {
+            color: #bfdbfe;
+            font-size: 20px;
+        }
+
+        .contact-item div h4 {
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .contact-item div p {
+            color: #bfdbfe;
+            font-size: 16px;
+        }
+
+        /* Chatbot */
+        .chatbot {
+            position: fixed;
+            bottom: 32px;
+            right: 32px;
+            width: 64px;
+            height: 64px;
+            background: linear-gradient(135deg, #2563eb, #4f46e5);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 8px 25px rgba(37, 99, 235, 0.3);
+            transition: all 0.3s;
+            z-index: 40;
+        }
+
+        .chatbot:hover {
+            transform: scale(1.1);
+            box-shadow: 0 12px 35px rgba(37, 99, 235, 0.4);
+        }
+
+        .chatbot i {
+            color: white;
+            font-size: 24px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+                padding: 1rem;
+            }
+
+            .sidebar {
+                width: 100%;
+                position: static;
+            }
+
+            .nav {
+                display: none;
+            }
+
+            .hero-section h1 {
+                font-size: 32px;
+            }
+
+            .hero-section p {
+                font-size: 16px;
+            }
+
+            .header-content {
+                flex-direction: column;
+                gap: 16px;
+            }
+
+            .contact-section {
+                padding: 32px 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <div class="logo-icon">A</div>
+                <div class="logo-text">
+                    <h1>ACE</h1>
+                    <p>Aim.Connect.Excel</p>
+                </div>
+            </div>
+            
+            <nav class="nav">
+                <a href="index.html">Internships</a>
+                <a href="#">Projects</a>
+                <a href="#">Applications</a>
+                <a href="#">Resources</a>
+            </nav>
+            
+            <div class="user-menu">
+                <div class="notification-icon">
+                    <i class="fas fa-bell"></i>
+                    <span class="notification-badge">3</span>
+                </div>
+                <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=40&h=40&fit=crop&crop=face" alt="Profile" class="profile-pic">
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="user-profile">
+                <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=64&h=64&fit=crop&crop=face" alt="Profile">
+                <div class="user-info">
+                    <h3>Anirudhh Kansara</h3>
+                    <p>BCA, 3rd Year</p>
+                </div>
+            </div>
+            
+            <ul class="sidebar-menu">
+                <li><a href="index.html"><span class="icon">💼</span> Internship Listings</a></li>
+                <li><a href="#"><span class="icon">🚀</span> Project Opportunities</a></li>
+                <li><a href="#"><span class="icon">📋</span> My Applications</a></li>
+                <li><a href="#"><span class="icon">🔖</span> Saved Opportunities</a></li>
+                <li><a href="#"><span class="icon">📊</span> Analytics Dashboard</a></li>
+                <li><a href="#"><span class="icon">📄</span> My Resume</a></li>
+                <li><a href="settings.html"><span class="icon">⚙️</span> Account Settings</a></li>
+                <li><a href="help.html" class="active"><span class="icon">❓</span> Help Center</a></li>
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Hero Section -->
+            <div class="hero-section">
+                <h1>How can we help you?</h1>
+                <p>Find answers to your questions or get in touch with our support team</p>
+                <div class="search-bar">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Search for help articles, FAQs, or topics...">
+                </div>
+            </div>
+
+            <!-- Support Options -->
+            <section>
+                <h2 class="section-title">Get Support</h2>
+                <div class="support-grid">
+                    <div class="support-card">
+                        <div class="support-icon chat">
+                            <i class="fas fa-comments"></i>
+                        </div>
+                        <h3>Live Chat</h3>
+                        <p>Get instant help from our support team</p>
+                        <button class="btn-support chat">Start Chat</button>
+                    </div>
+                    
+                    <div class="support-card">
+                        <div class="support-icon phone">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <h3>Phone Support</h3>
+                        <p>Call us at +91-80-4012-9000</p>
+                        <button class="btn-support phone">Call Now</button>
+                    </div>
+                    
+                    <div class="support-card">
+                        <div class="support-icon email">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <h3>Email Support</h3>
+                        <p>Send us an email at ace@christuniversity.in</p>
+                        <button class="btn-support email">Send Email</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- FAQ Section -->
+            <section class="faq-section">
+                <h2 class="section-title">Frequently Asked Questions</h2>
+                
+                <div class="faq-category">
+                    <div class="category-header">
+                        <h3><span class="icon">🚀</span> Getting Started</h3>
+                    </div>
+                    <div class="faq-list">
+                        <div class="faq-item">
+                            <div class="faq-question">
+                                <span>How do I create my profile on ACE?</span>
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                            <div class="faq-answer">
+                                <p>To create your profile, click on 'Account Settings' in the sidebar, then fill out your personal information, academic details, and upload your resume. Make sure to add your skills and interests to get better internship recommendations.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="faq-item">
+                            <div class="faq-question">
+                                <span>How do I search for internships?</span>
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                            <div class="faq-answer">
+                                <p>Use the search bar on the main page to search by company name, role, or skills. You can also use the filter options to narrow down results by domain, type, and duration.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="faq-item">
+                            <div class="faq-question">
+                                <span>What information should I include in my profile?</span>
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                            <div class="faq-answer">
+                                <p>Include your academic details, skills, previous experience, projects, certifications, and a professional photo. The more complete your profile, the better your internship matches will be.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-category">
+                    <div class="category-header">
+                        <h3><span class="icon">📋</span> Applications</h3>
+                    </div>
+                    <div class="faq-list">
+                        <div class="faq-item">
+                            <div class="faq-question">
+                                <span>How do I apply for an internship?</span>
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                            <div class="faq-answer">
+                                <p>Click the 'Apply Now' button on any internship card. Make sure your profile is complete and your resume is up-to-date before applying.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="faq-item">
+                            <div class="faq-question">
+                                <span>Can I track my application status?</span>
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                            <div class="faq-answer">
+                                <p>Yes! Go to 'My Applications' in the sidebar to see all your submitted applications and their current status.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="faq-item">
+                            <div class="faq-question">
+                                <span>How many internships can I apply to?</span>
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                            <div class="faq-answer">
+                                <p>There's no limit to the number of internships you can apply to. However, we recommend applying to positions that match your skills and interests for better success rates.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-category">
+                    <div class="category-header">
+                        <h3><span class="icon">🔧</span> Technical Issues</h3>
+                    </div>
+                    <div class="faq-list">
+                        <div class="faq-item">
+                            <div class="faq-question">
+                                <span>I'm having trouble uploading my resume</span>
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                            <div class="faq-answer">
+                                <p>Make sure your resume is in PDF format and under 5MB. If you're still having issues, try clearing your browser cache or using a different browser.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="faq-item">
+                            <div class="faq-question">
+                                <span>The website is loading slowly</span>
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                            <div class="faq-answer">
+                                <p>This might be due to your internet connection or browser cache. Try refreshing the page, clearing your cache, or switching to a different network.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="faq-item">
+                            <div class="faq-question">
+                                <span>I can't see my saved internships</span>
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                            <div class="faq-answer">
+                                <p>Check if you're logged in with the correct account. If the issue persists, contact our support team.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Resources Section -->
+            <section>
+                <h2 class="section-title">Helpful Resources</h2>
+                <div class="resources-grid">
+                    <div class="resource-card">
+                        <div class="resource-icon resume">
+                            <i class="fas fa-file-alt"></i>
+                        </div>
+                        <h3>Resume Writing Guide</h3>
+                        <p>Learn how to create an impressive resume</p>
+                        <div class="learn-more">
+                            <span>Learn More</span>
+                            <i class="fas fa-arrow-right"></i>
+                        </div>
+                    </div>
+                    
+                    <div class="resource-card">
+                        <div class="resource-icon interview">
+                            <i class="fas fa-video"></i>
+                        </div>
+                        <h3>Interview Preparation</h3>
+                        <p>Tips and tricks for acing your interviews</p>
+                        <div class="learn-more">
+                            <span>Learn More</span>
+                            <i class="fas fa-arrow-right"></i>
+                        </div>
+                    </div>
+                    
+                    <div class="resource-card">
+                        <div class="resource-icon networking">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <h3>Networking Tips</h3>
+                        <p>Build professional connections effectively</p>
+                        <div class="learn-more">
+                            <span>Learn More</span>
+                            <i class="fas fa-arrow-right"></i>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Contact Section -->
+            <section class="contact-section">
+                <h2>Still need help?</h2>
+                <p>Our support team is here to assist you 24/7</p>
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <i class="fas fa-clock"></i>
+                        <div>
+                            <h4>Support Hours</h4>
+                            <p>24/7 Available</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-star"></i>
+                        <div>
+                            <h4>Response Time</h4>
+                            <p>Within 2 hours</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Chatbot -->
+    <div class="chatbot">
+        <i class="fas fa-robot"></i>
+    </div>
+
+    <script>
+        // FAQ functionality
+        document.querySelectorAll('.faq-question').forEach(question => {
+            question.addEventListener('click', function() {
+                const answer = this.nextElementSibling;
+                const icon = this.querySelector('i');
+                
+                // Close all other answers
+                document.querySelectorAll('.faq-answer').forEach(ans => {
+                    if (ans !== answer) {
+                        ans.classList.remove('show');
+                        ans.previousElementSibling.classList.remove('active');
+                        ans.previousElementSibling.querySelector('i').style.transform = 'rotate(0deg)';
+                    }
+                });
+                
+                // Toggle current answer
+                answer.classList.toggle('show');
+                this.classList.toggle('active');
+                
+                if (answer.classList.contains('show')) {
+                    icon.style.transform = 'rotate(180deg)';
+                } else {
+                    icon.style.transform = 'rotate(0deg)';
+                }
+            });
+        });
+
+        // Support buttons
+        document.querySelectorAll('.btn-support').forEach(btn => {
+            btn.addEventListener('click', function() {
+                if (this.classList.contains('chat')) {
+                    alert('Starting live chat...\n\nConnecting you to our support team.');
+                } else if (this.classList.contains('phone')) {
+                    alert('Calling +91-80-4012-9000...\n\nPlease wait while we connect you.');
+                } else if (this.classList.contains('email')) {
+                    window.location.href = 'mailto:ace@christuniversity.in?subject=Support Request';
+                }
+            });
+        });
+
+        // Search functionality
+        document.querySelector('.search-bar input').addEventListener('keyup', function(e) {
+            if (e.key === 'Enter') {
+                alert('Searching for: ' + this.value);
+            }
+        });
+
+        // Resource cards
+        document.querySelectorAll('.resource-card').forEach(card => {
+            card.addEventListener('click', function() {
+                const title = this.querySelector('h3').textContent;
+                alert('Opening ' + title + ' resource...');
+            });
+        });
+
+        // Notification click
+        document.querySelector('.notification-icon').addEventListener('click', function() {
+            alert('You have 3 new notifications:\n\n• New internship matching your profile\n• Application deadline reminder\n• Interview invitation from TCS');
+        });
+
+        // Chatbot click
+        document.querySelector('.chatbot').addEventListener('click', function() {
+            alert('ACE Chatbot: Hi there! How can I help you today?\n\nYou can ask me about:\n• Application status\n• Internship requirements\n• Deadlines\n• Resume tips');
+        });
+    </script>
+</body>
+</html>
